@@ -1,0 +1,21 @@
+import {
+  "opraying/verx" @view,
+  "opraying/verx/dials",
+  "opraying/verx/devtools",
+  "opraying/verx/ui" @components,
+  "opraying/verx/effect_ui",
+  "opraying/verx/theme",
+  "opraying/verx/capabilities/terminal",
+}
+
+import {
+  "opraying/verx/testing",
+} for "wbtest"
+
+pkgtype(kind: "executable")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+supported_targets = "native+js"

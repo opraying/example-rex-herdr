@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/example-rex-herdr"
+
+import {
+  "opraying/caps/Terminal",
+  "opraying/devtools/Dials",
+  "opraying/holt/UiDevtools",
+  "opraying/ui/Ui",
+}
+
+// Values
+pub fn app() -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn init_herdr_dials() -> @Dials.DialStore
+
+pub fn initial_herdr_model() -> HerdrModel
+
+pub fn initial_herdr_roster() -> Array[HerdrAgent]
+
+pub fn rex_herdr_comp() -> @Ui.UiComp[Unit, HerdrModel, HerdrMsg, @Ui.NoEnv]
+
+pub fn update_herdr(@Ui.UpdateCtx[Unit, HerdrModel, HerdrMsg, @Ui.NoEnv], HerdrMsg) -> @Ui.UpdateStep[HerdrModel, HerdrMsg, @Ui.NoEnv]
+
+pub fn view_herdr(HerdrModel, (HerdrMsg) -> Unit) -> @Ui.ViewNode[HerdrMsg, @Ui.NoEnv]
+
+// Errors
+
+// Types and methods
+pub(all) struct HerdrAgent {
+  pane_id : String
+  label : String
+  status : String
+  model : String
+}
+
+pub(all) struct HerdrModel {
+  roster : Array[HerdrAgent]
+  selected_agent : String
+  prompt_draft : String
+  dispatches : Array[String]
+  mux : @Terminal.MuxState
+  pty : @Terminal.PtySession
+  dials : @Dials.DialStore
+  devtools : @UiDevtools.DevToolsState
+  rev : Int32
+}
+
+pub(all) enum HerdrMsg {
+  SelectAgent(String)
+  SendAgentPrompt(String)
+  SetPromptDraft(String)
+  NewTab
+  SplitPaneH
+  SplitPaneV
+  ToggleDevTools
+  SetDevToolsTab(@UiDevtools.DevToolsTab)
+  RunShellCmd(String)
+}
+
+// Type aliases
+
+// Traits

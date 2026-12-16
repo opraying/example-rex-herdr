@@ -1,0 +1,53 @@
+// Holt declarative project manifest (`example-rex-herdr`, standalone example)
+{
+  "name": "example-rex-herdr",
+  "id": "dev.verx.example.rex-herdr",
+  "title": "Rex Herdr",
+  "version": "0.1.0",
+  "entry": "main.mbt",
+  "output": "example-rex-herdr-main",
+  "platforms": [
+    "macos"
+  ],
+  "window": [
+    960,
+    640
+  ],
+  "chrome": {
+    "chromeCaps": [
+      "glass"
+    ],
+    "titlebarStyle": "hidden",
+    "transparent": true
+  },
+  "resources": [
+    {
+      "kind": "Process",
+      "name": "terminal-shell",
+      "sandbox": false,
+      "executables": [
+        "/bin/zsh"
+      ]
+    },
+    {
+      "kind": "Network",
+      "name": "terminal-pty",
+      "direction": "server",
+      "hosts": [
+        "127.0.0.1"
+      ],
+      "ports": [
+        8791,
+        8792,
+        8793,
+        8794,
+        8795,
+        8796,
+        8797,
+        8798,
+        8799,
+        8800
+      ]
+    }
+  ]
+}
