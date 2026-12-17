@@ -16,4 +16,5 @@ description = "MoonBit Herdr terminal client over the verx terminal capability (
 
 import {
   "opraying/verx@0.12.1",
+  "opraying/devtools@0.2.15",
 }

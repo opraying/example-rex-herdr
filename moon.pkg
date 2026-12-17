@@ -1,6 +1,6 @@
 import {
   "opraying/verx" @view,
-  "opraying/verx/dials",
+  "opraying/devtools/Dials" @dials,
   "opraying/verx/devtools",
   "opraying/verx/ui" @components,
   "opraying/verx/effect_ui",

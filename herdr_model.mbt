@@ -37,27 +37,34 @@ pub fn initial_herdr_roster() -> Array[HerdrAgent] {
 ///|
 pub fn init_herdr_dials() -> @dials.DialStore {
   let store = @dials.DialStore::new()
-  store.register_panel(
-    id="herdr.chrome",
-    name="Herdr Chrome",
-    [
-      {
-        path: "header.ease",
-        label: "Chrome Ease",
-        kind: Slider(0.05, 0.5, 0.01),
-      },
-      {
-        path: "term.scrollback",
-        label: "Scrollback Lines",
-        kind: Slider(128.0, 2048.0, 64.0),
-      },
-      { path: "agent.auto_wake", label: "Reactive Wake", kind: Toggle, },
-    ],
-    defaults=[
-      ("header.ease", Num(0.18)),
-      ("term.scrollback", Num(512.0)),
-      ("agent.auto_wake", BoolVal(true)),
-    ],
+  ignore(
+    store.register(
+      @dials.panel("herdr.chrome", "Herdr Chrome", [
+        @dials.folder("header", [
+          @dials.slider(
+            "ease",
+            0.18,
+            min=0.05,
+            max=0.5,
+            step=0.01,
+            label="Chrome Ease",
+          ),
+        ]),
+        @dials.folder("term", [
+          @dials.slider(
+            "scrollback",
+            512.0,
+            min=128.0,
+            max=2048.0,
+            step=64.0,
+            label="Scrollback Lines",
+          ),
+        ]),
+        @dials.folder("agent", [
+          @dials.toggle("auto_wake", true, label="Reactive Wake"),
+        ]),
+      ]),
+    ),
   )
   store
 }
