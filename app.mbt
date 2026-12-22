@@ -103,7 +103,6 @@ pub fn update_herdr(
 ///|
 
 ///|
-let herdr_msg_key : @view.SlotKey[HerdrMsg] = @view.SlotKey::new()
 
 ///|
 pub fn view_herdr(
@@ -182,24 +181,21 @@ pub fn view_herdr(
               "Split H",
               size="sm",
               variant="secondary",
-              on_press_msg=SplitPaneH,
-              msg_key=herdr_msg_key,
+              on_press=fn(_) { dispatch(SplitPaneH) },
               testid="herdr-split-h",
             ),
             @components.button(
               "+ Tab",
               size="sm",
               variant="secondary",
-              on_press_msg=NewTab,
-              msg_key=herdr_msg_key,
+              on_press=fn(_) { dispatch(NewTab) },
               testid="herdr-new-tab",
             ),
             @components.button(
               "DevTools",
               size="sm",
               variant="primary",
-              on_press_msg=ToggleDevTools,
-              msg_key=herdr_msg_key,
+              on_press=fn(_) { dispatch(ToggleDevTools) },
               testid="herdr-toggle-dt",
             ),
           ]),
@@ -232,8 +228,7 @@ pub fn view_herdr(
           "Send",
           size="sm",
           variant="primary",
-          on_press_msg=SendAgentPrompt(""),
-          msg_key=herdr_msg_key,
+          on_press=fn(_) { dispatch(SendAgentPrompt("")) },
           testid="herdr-send-btn",
         ),
       ]),
